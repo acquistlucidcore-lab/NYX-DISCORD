@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090c" />
+  <title>NYX DISCORD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ACCESS KEY GATE -->
+  <section id="gate-screen" class="gate-screen">
+    <canvas id="gate-universe-canvas" class="bg-canvas"></canvas>
+    <div class="gate-overlay"></div>
+    <div class="gate-card">
+      <div class="gate-logo-ring">
+        <svg viewBox="0 0 64 64" class="gate-logo-svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="url(#nyxGrad)" stroke-width="2.2" opacity="0.85"/>
+          <path d="M21 44V20h5.4l11.2 16.5V20H43v24h-5.4L26.4 27.5V44H21z" fill="#eef0ff"/>
+          <path d="M24 20h2.8l12.6 24h-2.8L24 20z" fill="#8b6eff"/>
+          <defs>
+            <linearGradient id="nyxGrad" x1="0" y1="0" x2="64" y2="64">
+              <stop offset="0%" stop-color="#8b6eff"/>
+              <stop offset="50%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="gate-title">NYX DISCORD</h1>
+      <p class="gate-sub">ENCRYPTED ACCESS GATEWAY</p>
+
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <label class="gate-label" for="access-key-input">ACCESS KEY</label>
+        <div class="gate-input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <input id="access-key-input" type="password" placeholder="Enter access key" spellcheck="false" autocomplete="off" required />
+          <button type="button" id="toggle-key-vis" class="icon-btn-subtle" aria-label="Show key">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div id="gate-error" class="gate-error" role="alert"></div>
+        <button type="submit" class="btn-primary gate-submit">AUTHENTICATE</button>
+      </form>
+
+      <div class="gate-credit">MAKE BY VESPER</div>
+    </div>
+  </section>
+
+  <!-- MAIN DISCORD APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+    <!-- LEFT NAVIGATION DRAWER (SERVER RAIL + CHANNELS) -->
+    <aside id="left-drawer" class="left-drawer">
+      <nav class="server-rail" aria-label="Servers">
+        <button id="home-dm-btn" class="rail-item active" data-server="nyx-core" title="NYX CORE">
+          <span class="rail-pill"></span>
+          <svg viewBox="0 0 24 24" class="rail-svg" fill="currentColor">
+            <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/>
+          </svg>
+        </button>
+
+        <div class="rail-divider"></div>
+        <div id="server-list" class="server-list"></div>
+
+        <button id="add-server-btn" class="rail-item rail-action" title="Create Server">
+          <svg viewBox="0 0 24 24" class="rail-svg" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+
+        <button id="open-sync-btn" class="rail-item rail-action" title="P2P Room Sync">
+          <svg viewBox="0 0 24 24" class="rail-svg" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+
+        <div class="rail-spacer"></div>
+
+        <button id="open-admin-btn" class="rail-item rail-admin hidden" title="Admin Key Console">
+          <svg viewBox="0 0 24 24" class="rail-svg" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </button>
+
+        <button id="logout-btn" class="rail-item rail-danger" title="Lock Session">
+          <svg viewBox="0 0 24 24" class="rail-svg" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </nav>
+
+      <div class="channel-sidebar">
+        <header class="server-header">
+          <div class="server-header-info">
+            <h2 id="current-server-name" class="server-title">NYX CORE</h2>
+            <span class="server-tag">MAKE BY VESPER</span>
+          </div>
+          <button id="add-channel-btn" class="icon-btn" title="Add Channel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </header>
+
+        <div class="channel-scroll">
+          <div class="channel-category">
+            <span class="cat-label">TEXT CHANNELS</span>
+          </div>
+          <div id="text-channel-list" class="channel-list"></div>
+
+          <div class="channel-category">
+            <span class="cat-label">VOICE CHANNELS</span>
+          </div>
+          <div id="voice-channel-list" class="channel-list"></div>
+        </div>
+
+        <div id="vc-mini-bar" class="vc-mini-bar hidden">
+          <div class="vc-mini-top">
+            <div class="vc-status-block">
+              <div class="vc-status-row">
+                <span class="vc-pulse-dot"></span>
+                <span class="vc-status-text">Voice Connected</span>
+              </div>
+              <div id="vc-mini-channel" class="vc-mini-channel">ALPHA VC / NYX CORE</div>
+            </div>
+            <div class="vc-mini-actions">
+              <button id="vc-open-universe-btn" class="vc-mini-btn universe-trigger" title="Open Universe Audio Panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+                </svg>
+              </button>
+              <button id="vc-mini-disconnect" class="vc-mini-btn danger" title="Disconnect Voice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+                  <line x1="23" y1="1" x2="1" y2="23"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button id="vc-expand-banner-btn" class="vc-expand-banner">OPEN LIVE UNIVERSE AUDIO PANEL</button>
+        </div>
+
+        <div class="user-dock">
+          <div class="user-dock-left">
+            <div class="avatar-wrap">
+              <div id="user-avatar-initials" class="avatar-circle">V</div>
+              <span class="status-dot online"></span>
+            </div>
+            <div class="user-meta">
+              <div id="user-display-name" class="user-name">VESPER</div>
+              <div id="user-key-status" class="user-sub">ADMIN SESSION</div>
+            </div>
+          </div>
+          <div class="user-dock-controls">
+            <button id="dock-mute-btn" class="dock-btn" title="Toggle Mute">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </button>
+            <button id="dock-deafen-btn" class="dock-btn" title="Toggle Deafen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT WORKSPACE -->
+    <main class="main-stage">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <svg class="channel-hash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="4" y1="9" x2="20" y2="9"/>
+            <line x1="4" y1="15" x2="20" y2="15"/>
+            <line x1="10" y1="3" x2="8" y2="21"/>
+            <line x1="16" y1="3" x2="14" y2="21"/>
+          </svg>
+          <div class="chat-title-wrap">
+            <span id="active-channel-name" class="chat-channel-name">general</span>
+            <span id="p2p-status-pill" class="sync-pill">LOCAL MODE</span>
+          </div>
+        </div>
+        <div class="chat-header-right">
+          <button id="header-vc-panel-btn" class="icon-btn" title="Universe Audio Panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+          <button id="toggle-members-btn" class="icon-btn" title="Members">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="messages-feed" class="messages-feed"></div>
+
+      <form id="chat-form" class="chat-composer" autocomplete="off">
+        <div class="composer-box">
+          <input id="chat-input" type="text" placeholder="Message #general" autocomplete="off" />
+          <button type="submit" class="send-btn" aria-label="Send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- RIGHT MEMBER LIST DRAWER -->
+    <aside id="members-drawer" class="members-drawer">
+      <div class="members-header">
+        <span>MEMBERS</span>
+        <button id="close-members-btn" class="icon-btn mobile-only" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="members-list" class="members-list"></div>
+      <div class="members-footer">NYX DISCORD • MAKE BY VESPER</div>
+    </aside>
+  </div>
+
+  <!-- LARGE DARK AESTHETIC LIVE UNIVERSE AUDIO UI PANEL (VC ENGINE) -->
+  <section id="universe-panel" class="universe-panel hidden" aria-label="Live Universe Audio Panel">
+    <canvas id="vc-universe-canvas" class="universe-bg-canvas"></canvas>
+    <div class="universe-vignette"></div>
+
+    <div class="universe-container">
+      <header class="universe-header">
+        <div class="universe-brand">
+          <div class="universe-orb-indicator">
+            <span class="orb-core"></span>
+            <span class="orb-ring"></span>
+          </div>
+          <div>
+            <h2 class="universe-title">NYX UNIVERSE AUDIO ENGINE</h2>
+            <div class="universe-subtitle">
+              <span id="universe-vc-name">VOICE CHANNEL ACTIVE</span>
+              <span class="sep-dot"></span>
+              <span>MAKE BY VESPER</span>
+            </div>
+          </div>
+        </div>
+        <div class="universe-header-btns">
+          <button id="minimize-universe-btn" class="uni-icon-btn" title="Minimize to Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="universe-telemetry">
+        <div class="telemetry-row">
+          <span class="telemetry-label">SIGNAL OUTPUT</span>
+          <span id="dsp-engine-state" class="telemetry-badge">DSP STANDBY</span>
+        </div>
+        <div class="meter-track">
+          <div id="live-audio-meter" class="meter-fill"></div>
+        </div>
+        <div class="telemetry-stats">
+          <span>MIC: <strong id="stat-mic">1x</strong></span>
+          <span>BCAST: <strong id="stat-bcast">1x</strong></span>
+          <span>PREAMP: <strong id="stat-preamp">0 dB</strong></span>
+          <span>REV: <strong id="stat-reverb">OFF</strong></span>
+          <span>NC: <strong id="stat-nc">ON</strong></span>
+        </div>
+      </div>
+
+      <div class="universe-controls-scroll">
+        <div class="dsp-card">
+          <div class="dsp-card-head">
+            <div class="dsp-title-group">
+              <svg class="dsp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+              </svg>
+              <div>
+                <div class="dsp-name">MIC GAIN</div>
+                <div class="dsp-range-meta">REAL-TIME INPUT AMPLIFICATION (MAX 1000x)</div>
+              </div>
+            </div>
+            <div class="dsp-right-controls">
+              <span id="val-mic-gain" class="dsp-readout">1x</span>
+              <label class="nyx-switch">
+                <input type="checkbox" id="toggle-mic-gain" checked />
+                <span class="nyx-slider-track"></span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="slider-mic-gain" class="cosmic-range" min="1" max="1000" step="1" value="1" />
+        </div>
+
+        <div class="dsp-card">
+          <div class="dsp-card-head">
+            <div class="dsp-title-group">
+              <svg class="dsp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+              </svg>
+              <div>
+                <div class="dsp-name">BROADCAST GAIN</div>
+                <div class="dsp-range-meta">VC TRANSMISSION OUTPUT BOOST (MAX 1000x)</div>
+              </div>
+            </div>
+            <div class="dsp-right-controls">
+              <span id="val-bcast-gain" class="dsp-readout">1x</span>
+              <label class="nyx-switch">
+                <input type="checkbox" id="toggle-bcast-gain" checked />
+                <span class="nyx-slider-track"></span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="slider-bcast-gain" class="cosmic-range" min="1" max="1000" step="1" value="1" />
+        </div>
+
+        <div class="dsp-card">
+          <div class="dsp-card-head">
+            <div class="dsp-title-group">
+              <svg class="dsp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <div>
+                <div class="dsp-name">PREAMP DRIVE</div>
+                <div class="dsp-range-meta">HIGH-HEADROOM STAGE PREAMP (MAX 200 dB)</div>
+              </div>
+            </div>
+            <div class="dsp-right-controls">
+              <span id="val-preamp" class="dsp-readout">0 dB</span>
+              <label class="nyx-switch">
+                <input type="checkbox" id="toggle-preamp" checked />
+                <span class="nyx-slider-track"></span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="slider-preamp" class="cosmic-range" min="0" max="200" step="1" value="0" />
+        </div>
+
+        <div class="dsp-card">
+          <div class="dsp-card-head">
+            <div class="dsp-title-group">
+              <svg class="dsp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+              <div>
+                <div class="dsp-name">VOID REVERB</div>
+                <div class="dsp-range-meta">SPATIAL CONVOLVER DECAY &amp; WET MIX</div>
+              </div>
+            </div>
+            <div class="dsp-right-controls">
+              <span id="val-reverb-decay" class="dsp-readout">4.0s</span>
+              <label class="nyx-switch">
+                <input type="checkbox" id="toggle-reverb" />
+                <span class="nyx-slider-track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="dual-slider-box">
+            <div class="sub-slider-row">
+              <span>DECAY TIME</span>
+              <input type="range" id="slider-reverb-decay" class="cosmic-range" min="0.5" max="30" step="0.5" value="4" />
+            </div>
+            <div class="sub-slider-row">
+              <span>WET MIX (<em id="val-reverb-wet">45%</em>)</span>
+              <input type="range" id="slider-reverb-wet" class="cosmic-range" min="0" max="100" step="1" value="45" />
+            </div>
+          </div>
+        </div>
+
+        <div class="dsp-card">
+          <div class="dsp-card-head">
+            <div class="dsp-title-group">
+              <svg class="dsp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <line x1="9" y1="12" x2="15" y2="12"/>
+              </svg>
+              <div>
+                <div class="dsp-name">NOISE CANCELLATION</div>
+                <div class="dsp-range-meta">HARDWARE SUPPRESSION + VOICE BANDPASS FILTER</div>
+              </div>
+            </div>
+            <div class="dsp-right-controls">
+              <span id="val-nc-status" class="dsp-readout">ACTIVE</span>
+              <label class="nyx-switch">
+                <input type="checkbox" id="toggle-nc" checked />
+                <span class="nyx-slider-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="universe-footer">
+        <button id="uni-mute-btn" class="uni-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          </svg>
+          <span>MUTE</span>
+        </button>
+        <button id="uni-monitor-btn" class="uni-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+          </svg>
+          <span>SELF TEST</span>
+        </button>
+        <button id="uni-reset-btn" class="uni-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          <span>RESET</span>
+        </button>
+        <button id="uni-disconnect-btn" class="uni-action-btn danger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+          <span>LEAVE VC</span>
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL MODAL -->
+  <section id="admin-modal" class="modal-overlay hidden" aria-label="Admin Panel">
+    <div class="modal-card admin-card">
+      <header class="modal-header">
+        <div>
+          <h2 class="modal-title">NYX ADMIN KEY CONSOLE</h2>
+          <p class="modal-sub">GENERATE PORTABLE ACCESS KEYS • MAKE BY VESPER</p>
+        </div>
+        <button id="close-admin-btn" class="icon-btn" aria-label="Close Admin Panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="admin-body">
+        <form id="key-gen-form" class="key-gen-form">
+          <div class="field-group">
+            <label for="gen-user-name">SELECT / ENTER TARGET NAME</label>
+            <input id="gen-user-name" type="text" placeholder="e.g. RYAN, SETH, MEMBER01" maxlength="20" required />
+          </div>
+
+          <div class="field-group">
+            <label for="gen-duration-type">ACCESS DURATION</label>
+            <select id="gen-duration-type">
+              <option value="lifetime">UNLIMITED (LIFETIME)</option>
+              <option value="30m">30 MINUTES</option>
+              <option value="1h">1 HOUR</option>
+              <option value="6h">6 HOURS</option>
+              <option value="24h">24 HOURS</option>
+              <option value="7d">7 DAYS</option>
+              <option value="30d">30 DAYS</option>
+              <option value="custom">CUSTOM TIME...</option>
+            </select>
+          </div>
+
+          <div id="custom-duration-row" class="custom-duration-row hidden">
+            <input id="custom-dur-val" type="number" min="1" max="99999" value="2" />
+            <select id="custom-dur-unit">
+              <option value="m">MINUTES</option>
+              <option value="h" selected>HOURS</option>
+              <option value="d">DAYS</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">GENERATE ACCESS KEY</button>
+        </form>
+
+        <div id="newly-generated-box" class="new-key-box hidden">
+          <div class="new-key-label">GENERATED KEY READY (WORKS ON ANY DEVICE)</div>
+          <div class="new-key-row">
+            <code id="new-key-output" class="new-key-code"></code>
+            <button type="button" id="copy-new-key-btn" class="btn-secondary">COPY</button>
+          </div>
+        </div>
+
+        <div class="issued-keys-section">
+          <div class="issued-header">
+            <span>ISSUED KEYS LOG</span>
+            <span id="issued-count" class="count-badge">0</span>
+          </div>
+          <div id="issued-keys-list" class="issued-keys-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD SERVER / CHANNEL MODAL -->
+  <section id="create-modal" class="modal-overlay hidden">
+    <div class="modal-card compact-card">
+      <header class="modal-header">
+        <h2 id="create-modal-title" class="modal-title">CREATE SERVER</h2>
+        <button id="close-create-btn" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      <form id="create-modal-form" class="modal-form">
+        <div class="field-group">
+          <label id="create-name-label" for="create-name-input">SERVER NAME</label>
+          <input id="create-name-input" type="text" placeholder="Enter name" maxlength="24" required />
+        </div>
+        <div id="create-type-group" class="field-group hidden">
+          <label for="create-channel-type">CHANNEL TYPE</label>
+          <select id="create-channel-type">
+            <option value="text">TEXT CHANNEL</option>
+            <option value="voice">VOICE CHANNEL (VC)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">CREATE</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- P2P LIVE ROOM SYNC MODAL -->
+  <section id="sync-modal" class="modal-overlay hidden">
+    <div class="modal-card compact-card">
+      <header class="modal-header">
+        <div>
+          <h2 class="modal-title">LIVE P2P ROOM SYNC</h2>
+          <p class="modal-sub">CONNECT FRIENDS FOR LIVE CHAT &amp; VC</p>
+        </div>
+        <button id="close-sync-btn" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-form">
+        <div class="field-group">
+          <label>YOUR PEER ID (SHARE WITH FRIENDS)</label>
+          <div class="new-key-row">
+            <code id="my-peer-id" class="new-key-code">INITIALIZING...</code>
+            <button type="button" id="copy-peer-btn" class="btn-secondary">COPY</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="remote-peer-input">JOIN FRIEND PEER ID</label>
+          <input id="remote-peer-input" type="text" placeholder="Paste friend Peer ID" />
+        </div>
+        <button type="button" id="connect-peer-btn" class="btn-primary">CONNECT LIVE</button>
+        <div id="sync-log" class="sync-log">Ready. Share your Peer ID to sync messages and Voice Channel audio live.</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="remote-audio-container" class="hidden"></div>
+  <div id="nyx-toast" class="nyx-toast hidden"></div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
